@@ -1,5 +1,6 @@
 import { Component, ElementRef, ViewChild } from '@angular/core';
 import { ApiService } from 'src/app/services/api.service';
+import { marked } from 'marked';
 
 @Component({
   selector: 'app-chat-bot',
@@ -46,6 +47,10 @@ export class ChatBotComponent {
       this.chatContainer.nativeElement.scrollTop =
         this.chatContainer.nativeElement.scrollHeight;
     }, 100);
+  }
+
+  formatMessage(text: string) {
+    return marked.parse(text);
   }
 
 

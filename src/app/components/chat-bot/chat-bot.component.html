@@ -1,21 +1,22 @@
 <div class="chat-container">
-      <div class="category-buttons">
-        <button (click)="selectCategory('light')" [class.active]="selectedCategory === 'light'">💡 Light</button>
-        <button (click)="selectCategory('water')" [class.active]="selectedCategory === 'water'">💧 Water</button>
-        <button (click)="selectCategory('road')" [class.active]="selectedCategory === 'road'">🛣️ Road</button>
-        <button (click)="selectCategory('food')" [class.active]="selectedCategory === 'food'">🥗 Food</button>
-        <button (click)="selectCategory('something')" [class.active]="selectedCategory === 'something'">❓ Tell me another query</button>
-      </div>
+  <div class="category-buttons">
+    <button (click)="selectCategory('light')" [class.active]="selectedCategory === 'light'">💡 Light</button>
+    <button (click)="selectCategory('water')" [class.active]="selectedCategory === 'water'">💧 Water</button>
+    <button (click)="selectCategory('road')" [class.active]="selectedCategory === 'road'">🛣️ Road</button>
+    <button (click)="selectCategory('food')" [class.active]="selectedCategory === 'food'">🥗 Food</button>
+    <button (click)="selectCategory('something')" [class.active]="selectedCategory === 'something'">❓ Tell me another
+      query</button>
+  </div>
 
-      <div class="chat-messages" #scrollMe>
-        <div *ngFor="let msg of messages" [class]="msg.type" [ngClass]="msg.type">
-          {{ msg.text }}
-        </div>
+  <div class="chat-messages" #scrollMe>
+    <!-- <div *ngFor="let msg of messages" [class]="msg.type" [ngClass]="msg.type"> -->
+      <div *ngFor="let msg of messages" class="message" [ngClass]="msg.type" [innerHTML]="formatMessage(msg.text)">
       </div>
+    <!-- </div> -->
+  </div>
 
-      <div class="input-area">
-        <input [(ngModel)]="userInput" (keyup.enter)="sendMessage()" 
-               placeholder="Ask about {{ selectedCategory }}...">
-        <button (click)="sendMessage()">Send</button>
-      </div>
-    </div>
+  <div class="input-area">
+    <input [(ngModel)]="userInput" (keyup.enter)="sendMessage()" placeholder="Ask about {{ selectedCategory }}...">
+    <button (click)="sendMessage()">Send</button>
+  </div>
+</div>
